@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+</head>
+<body>
+
+    <h1>Password Strength Analyzer</h1>
+
+    <form method="POST">
+        <label>Enter your password:</label>
+        <input type="password" name="password" required>
+        <button type="submit">Check Strength</button>
+    </form>
+
+    {% if result %}
+        <h2>{{ result.message }}</h2>
+    {% endif %}
+
+</body>
+</html>
