@@ -2,19 +2,90 @@
 <html>
 <head>
     <title>Password Strength Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Password Strength Analyzer</h1>
+    <h1>🔐 Password Strength Analyzer</h1>
 
     <form method="POST">
-        <label>Enter your password:</label>
-        <input type="password" name="password" required>
-        <button type="submit">Check Strength</button>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <br>
+
+        <button type="submit">Analyze Password</button>
+
     </form>
 
     {% if result %}
-        <h2>{{ result.message }}</h2>
+
+    <div class="result">
+
+        <h2>Password Strength: {{ result.strength }}</h2>
+
+        <p>{{ result.message }}</p>
+
+        <hr>
+
+        <p>
+            Length requirement:
+            {% if result.length_ok %}
+                ✅ Passed
+            {% else %}
+                ❌ Failed
+            {% endif %}
+        </p>
+
+        <p>
+            Complexity score:
+            {{ result.complexity_score }} / 4
+        </p>
+
+        <p>
+            Unique password:
+            {% if result.unique_ok %}
+                ✅ Yes
+            {% else %}
+                ❌ No
+            {% endif %}
+        </p>
+
+    </div>
+
     {% endif %}
 
 </body>
